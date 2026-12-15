@@ -1,0 +1,53 @@
+{
+  "_comment": "GENEVA with the settings used in the paper (Claude Opus 5.5; set GENEVA_CLAUDE_EFFORT=medium). Paths are relative to the folder you run from. python -m geneva.cli prepare|run --config configs/example.json --eval-dates examples/demo/eval_dates.csv",
+  "model": {
+    "evidence_model": "claude-opus-5-5",
+    "adjudicator_model": "claude-opus-5-5",
+    "backend": "anthropic"
+  },
+  "data": {
+    "patient_file": "examples/demo/patients.jsonl",
+    "initial_rankings": "examples/demo/initial_rankings.csv",
+    "baseline_ranker": "exomiser"
+  },
+  "evidence": {
+    "variant_info_csv": "examples/demo/variant_info.csv",
+    "similar_patients": {
+      "hpo_embedding_cache": "data/kg/hpo_embedding_cache.pkl",
+      "top_k_similar_patients": 10,
+      "cohort_files": [
+        "reference_data/similar_patients/phenopacket_store.jsonl",
+        "reference_data/similar_patients/mygene2.jsonl",
+        "reference_data/similar_patients/clinvar.jsonl"
+      ]
+    },
+    "kg_processor": {
+      "node_map": "data/kg/KG_node_map.txt",
+      "edge_list": "data/kg/KG_edgelist_mask.txt",
+      "embeddings": "data/kg/node_embeddings.embed",
+      "max_path_len": 8
+    }
+  },
+  "pipeline": {
+    "top_n": 150,
+    "chunk_size": 30,
+    "top_k_per_ranker": 20,
+    "final_top_k": 20,
+    "adjudication_top_full_n": 20,
+    "adjudication_explanation_cap_chars": 2000,
+    "use_variant_prior_in_rankers": true,
+    "stage1a_selection_mode": true,
+    "pool_include_boundary_ties": true,
+    "evidence_max_tokens": 64000,
+    "adjudicator_max_tokens": 64000,
+    "adjudication_anchor_baseline": true
+  },
+  "concurrency": {
+    "max_rankers_parallel": 5,
+    "max_chunk_workers": 8
+  },
+  "output": {
+    "result_dir": "results/demo",
+    "baseline_name": "demo"
+  }
+}

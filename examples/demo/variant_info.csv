@@ -1,0 +1,2 @@
+patient_id,gene_name,moi,hgvs,functional_class,acmg_classification,clinvar_variation_id,clinvar_interpretation
+DEMO1,FGFR3,AD,FGFR3:ENST00000440486.8:c.1138G>A:p.(Gly380Arg),missense_variant,PATHOGENIC,,

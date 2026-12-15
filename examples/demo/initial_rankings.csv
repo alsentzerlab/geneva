@@ -1,0 +1,6 @@
+patient_id,gene_name,rank,score
+DEMO1,FBN1,1,0.91
+DEMO1,COL2A1,2,0.88
+DEMO1,FGFR3,3,0.85
+DEMO1,MECP2,4,0.60
+DEMO1,SHOX,5,0.55

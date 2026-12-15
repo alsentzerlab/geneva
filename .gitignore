@@ -1,0 +1,9 @@
+# data and results never go in git
+data/
+results/
+*.log
+token_usage*.jsonl
+__pycache__/
+*.egg-info/
+.env
+.release_patterns
