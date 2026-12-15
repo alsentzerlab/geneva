@@ -34,7 +34,6 @@ original providers:
 | GREGoR patients (optional) | Controlled access | [GREGoR data page](https://gregorconsortium.org/data) |
 | DDD patients (optional) | Data access agreement | [DECIPHER](https://www.deciphergenomics.org/about/data-sharing) |
 
-
 ## Run
 
 GENEVA takes three input files ([examples](examples/demo/)) and an optional CSV of variant annotations:
@@ -50,6 +49,32 @@ python -m geneva.cli run     --config configs/example.json --eval-dates examples
 
 `prepare` collects the dated OMIM and GeneReviews evidence. `run` writes the rankings (`*_final_ranking.csv`) and
 explanations (`*_detailed_rankings.csv`) to the config's `result_dir`.
+
+## Repository structure
+
+```
+configs/example.json     example configuration
+examples/demo/           synthetic patient showing the input formats
+reference_data/          similar-patient cases from public sources
+scripts/                 data downloads and similar-patient list construction
+src/geneva/
+  cli.py                 command line: prepare, run
+  pipeline.py            per-patient workflow: evidence, rankers, adjudicator, outputs
+  ranker.py              one evidence ranker: rank in chunks, merge, explain
+  adjudicator.py         combines the five rankings and the upstream ranking
+  evidence/              retrieval for each evidence source
+  prompts/               all prompts
+tests/                   checks the prompts against those used in the paper
+```
+
+**Where to start**
+
+- **Set up the data:** [DATA_SOURCES.md](DATA_SOURCES.md) covers downloads, licences and file formats.
+- **Run your own patients:** copy [configs/example.json](configs/example.json) and point it to your files.
+- **Change the model:** edit `model` in the config. Backends are defined in [api_client.py](src/geneva/api_client.py).
+- **Read the prompts:** start with [prompts/time_limited.py](src/geneva/prompts/time_limited.py).
+- **Add similar patients:** use the JSONL format in [DATA_SOURCES.md](DATA_SOURCES.md) and list the file under
+  `cohort_files` in the config.
 
 ## Citation
 
